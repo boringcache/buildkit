@@ -15,12 +15,12 @@ Report security issues privately through
 ## Image
 
 ```text
-ghcr.io/boringcache/buildkit:v0.34.2-bc
+ghcr.io/boringcache/buildkit:v0.35.0-bc
 ```
 
 Tags follow upstream BuildKit versions with a BoringCache patch suffix:
 
-- `v0.34.2-bc.1` is upstream BuildKit `v0.34.2` plus BoringCache patch release
+- `v0.35.0-bc.1` is upstream BuildKit `v0.35.0` plus BoringCache patch release
   `1`. Gradle task reports include the executing build step, worker and
   platform. This reporting context does not change cache keys. Symlink
   permissions no longer change cache keys, so a build context
@@ -36,7 +36,7 @@ Tags follow upstream BuildKit versions with a BoringCache patch suffix:
   its upload succeeds. Its binaries use golang.org/x/net 0.62.0 and a
   golang.org/x/crypto revision without the deprecated openpgp packages. It
   includes license notices and native library source identities, and
-  records load timing for cached build steps. It retains Go 1.27.3 and the
+  records load timing for cached build steps. It retains Go 1.27.4 and the
   CA bundle update that rejects the compromised
   eMudhra certificate paths. It prevents canceled uploads of image metadata after cache export,
   fixes concurrent cache-key snapshots and updates runtime security dependencies.
@@ -51,7 +51,7 @@ Tags follow upstream BuildKit versions with a BoringCache patch suffix:
   Cache mounts can be addressed by their own namespace instead of the layer
   tag, and a namespaced mount is published merge-safely against the snapshot
   the publisher merged.
-- `v0.34.2-bc` is the managed stable channel for the latest signed BoringCache
+- `v0.35.0-bc` is the managed stable channel for the latest signed BoringCache
   patch release on that upstream base.
 - `latest` moves only when BoringCache promotes a new managed BuildKit image.
 
@@ -66,7 +66,7 @@ Release tags correspond to managed BuildKit images for Linux `amd64` and
 Every exact release image is published with provenance/SBOM attestations,
 scanned for HIGH/CRITICAL vulnerabilities, and signed by digest with
 Sigstore/cosign. This public repository signs and verifies the exact image
-digest before promoting `v0.34.2-bc` and `latest` to that digest.
+digest before promoting `v0.35.0-bc` and `latest` to that digest.
 
 The signed Git release tag also records the image tag and immutable digest. The
 signing and verification workflows compare that signed metadata with GHCR before
@@ -75,7 +75,7 @@ trusting the image.
 Inspect the image:
 
 ```sh
-docker buildx imagetools inspect ghcr.io/boringcache/buildkit:v0.34.2-bc.1
+docker buildx imagetools inspect ghcr.io/boringcache/buildkit:v0.35.0-bc.1
 ```
 
 From a checkout of this repository, verify the signature with its release key:
@@ -83,7 +83,7 @@ From a checkout of this repository, verify the signature with its release key:
 ```sh
 digest="$(
   docker buildx imagetools inspect \
-    ghcr.io/boringcache/buildkit:v0.34.2-bc.1 \
+    ghcr.io/boringcache/buildkit:v0.35.0-bc.1 \
     --format '{{json .Manifest.Digest}}' |
     jq -r .
 )"
