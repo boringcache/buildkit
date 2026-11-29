@@ -20,6 +20,9 @@ ghcr.io/boringcache/buildkit:v0.35.0-bc
 
 Tags follow upstream BuildKit versions with a BoringCache patch suffix:
 
+- `v0.35.0-bc.2` restores cache mounts concurrently for command runs and
+  uses a dedicated exporter to save those mounts. A read-only run can restore
+  mounts without publishing changes.
 - `v0.35.0-bc.1` is upstream BuildKit `v0.35.0` plus BoringCache patch release
   `1`. Gradle task reports include the executing build step, worker and
   platform. This reporting context does not change cache keys. Symlink
@@ -75,7 +78,7 @@ trusting the image.
 Inspect the image:
 
 ```sh
-docker buildx imagetools inspect ghcr.io/boringcache/buildkit:v0.35.0-bc.1
+docker buildx imagetools inspect ghcr.io/boringcache/buildkit:v0.35.0-bc.2
 ```
 
 From a checkout of this repository, verify the signature with its release key:
@@ -83,7 +86,7 @@ From a checkout of this repository, verify the signature with its release key:
 ```sh
 digest="$(
   docker buildx imagetools inspect \
-    ghcr.io/boringcache/buildkit:v0.35.0-bc.1 \
+    ghcr.io/boringcache/buildkit:v0.35.0-bc.2 \
     --format '{{json .Manifest.Digest}}' |
     jq -r .
 )"
