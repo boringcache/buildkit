@@ -15,11 +15,15 @@ Report security issues privately through
 ## Image
 
 ```text
-ghcr.io/boringcache/buildkit:v0.35.1-bc
+ghcr.io/boringcache/buildkit:v0.35.2-bc
 ```
 
 Tags follow upstream BuildKit versions with a BoringCache patch suffix:
 
+- `v0.35.2-bc.1` fixes a race when parallel build steps read dependency
+  results. It includes the [BuildKit 0.35.2 security fixes](https://github.com/moby/buildkit/releases/tag/v0.35.2)
+  for file transfers, Git sources, tracing and input validation. It updates
+  Go to 1.27.5 and golang.org/x/net to v0.64.0.
 - `v0.35.1-bc.1` reports cache-mount save failures and lets the CLI wait for
   pending saves on a persistent builder. Its Alpine runtime includes the
   BusyBox update for CVE-2026-140044.
@@ -57,7 +61,7 @@ Tags follow upstream BuildKit versions with a BoringCache patch suffix:
   Cache mounts can be addressed by their own namespace instead of the layer
   tag, and a namespaced mount is published merge-safely against the snapshot
   the publisher merged.
-- `v0.35.1-bc` is the managed stable channel for the latest signed BoringCache
+- `v0.35.2-bc` is the managed stable channel for the latest signed BoringCache
   patch release on that upstream base.
 - `latest` moves only when BoringCache promotes a new managed BuildKit image.
 
@@ -72,7 +76,7 @@ Release tags correspond to managed BuildKit images for Linux `amd64` and
 Every exact release image is published with provenance/SBOM attestations,
 scanned for HIGH/CRITICAL vulnerabilities, and signed by digest with
 Sigstore/cosign. This public repository signs and verifies the exact image
-digest before promoting `v0.35.1-bc` and `latest` to that digest.
+digest before promoting `v0.35.2-bc` and `latest` to that digest.
 
 The signed Git release tag also records the image tag and immutable digest. The
 signing and verification workflows compare that signed metadata with GHCR before
@@ -81,7 +85,7 @@ trusting the image.
 Inspect the image:
 
 ```sh
-docker buildx imagetools inspect ghcr.io/boringcache/buildkit:v0.35.1-bc.1
+docker buildx imagetools inspect ghcr.io/boringcache/buildkit:v0.35.2-bc.1
 ```
 
 From a checkout of this repository, verify the signature with its release key:
@@ -89,7 +93,7 @@ From a checkout of this repository, verify the signature with its release key:
 ```sh
 digest="$(
   docker buildx imagetools inspect \
-    ghcr.io/boringcache/buildkit:v0.35.1-bc.1 \
+    ghcr.io/boringcache/buildkit:v0.35.2-bc.1 \
     --format '{{json .Manifest.Digest}}' |
     jq -r .
 )"
